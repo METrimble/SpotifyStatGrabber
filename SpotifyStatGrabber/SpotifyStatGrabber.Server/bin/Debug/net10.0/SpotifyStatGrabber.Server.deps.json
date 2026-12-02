@@ -9,7 +9,7 @@
       "SpotifyStatGrabber.Server/1.0.0": {
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "10.0.12",
-          "Microsoft.AspNetCore.SpaProxy": "10.0.13",
+          "Microsoft.AspNetCore.SpaProxy": "10.0.15",
           "Microsoft.EntityFrameworkCore.Design": "10.0.13",
           "Microsoft.EntityFrameworkCore.Sqlite": "10.0.13",
           "Newtonsoft.Json": "13.0.4",
@@ -38,11 +38,11 @@
           }
         }
       },
-      "Microsoft.AspNetCore.SpaProxy/10.0.13": {
+      "Microsoft.AspNetCore.SpaProxy/10.0.15": {
         "runtime": {
           "lib/net10.0/Microsoft.AspNetCore.SpaProxy.dll": {
-            "assemblyVersion": "10.0.13.0",
-            "fileVersion": "10.0.1326.50504"
+            "assemblyVersion": "10.0.15.0",
+            "fileVersion": "10.0.1526.53008"
           }
         }
       },
@@ -723,12 +723,12 @@
       "path": "microsoft.aspnetcore.openapi/10.0.12",
       "hashPath": "microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.SpaProxy/10.0.13": {
+    "Microsoft.AspNetCore.SpaProxy/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-vOFtIwb6Uv6pat86eP1XV5bf22YU8PlWVcP0jmRbFgHrYUK87SKmugGk/Udk7XP40MLsLk+9cpyoODzHaOt8eg==",
-      "path": "microsoft.aspnetcore.spaproxy/10.0.13",
-      "hashPath": "microsoft.aspnetcore.spaproxy.10.0.13.nupkg.sha512"
+      "sha512": "sha512-W7q17jz2hS5DKqY2ljUyNqmPEQKGLSYbpx6vVPQw0aITtLaBwhks8Ay4r3N2+AnwtsaIH33yHE4fpJ9nuHa0Yg==",
+      "path": "microsoft.aspnetcore.spaproxy/10.0.15",
+      "hashPath": "microsoft.aspnetcore.spaproxy.10.0.15.nupkg.sha512"
     },
     "Microsoft.Build.Framework/18.0.2": {
       "type": "package",

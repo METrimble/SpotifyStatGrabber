@@ -1,8 +1,144 @@
 import { useEffect, useState } from 'react';
 import './trackstream.css'
 
+// TanStack Table: https://tanstack.com/table/latest/docs/framework/react/quick-start
+import { useTable, tableFeatures, stockFeatures } from '@tanstack/react-table';
+
+const features = tableFeatures(stockFeatures);
+
+// TanStack Table Columns
+const trackStreamColumns = [
+    {
+        accessorKey: 'Id',
+        header: "Id",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'ts',
+        header: "Timestamp",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'platform',
+        header: "Platform",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'ms_played',
+        header: "Milliseconds Played",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'conn_country',
+        header: "Connected Country",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'ip_addr',
+        header: "IP Address",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'master_metadata_track_name',
+        header: "Track Name",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'master_metadata_album_artist_name',
+        header: "Artist Name",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'master_metadata_album_album_name',
+        header: "Album Name",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'spotify_track_uri',
+        header: "Spotify Track Link",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'episode_name',
+        header: "Episode Name",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'episode_show_name',
+        header: "Episode Show Name",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'spotify_episode_uri',
+        header: "Spotify Episode Link",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'audiobook_title',
+        header: "Audiobook Title",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'audiobook_uri',
+        header: "Spotify Audiobook Link",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'audiobook_chapter_uri',
+        header: "Spotify Audiobook Chapter Link",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'audiobook_chapter_title',
+        header: "Audiobook Chapter",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'reason_start',
+        header: "Reason Stream Was Started",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'reason_end',
+        header: "Reason Stream Was Ended",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'shuffle',
+        header: "Shuffle Mode On",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'skipped',
+        header: "Stream Skipped",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'offline',
+        header: "User In Offine Mode",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'offline_timestamp',
+        header: "Offline Time Stamp",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+    {
+        accessorKey: 'incognito_mode',
+        header: "User In Incognito Mode",
+        cell: (props) => <p>{props.getValue()}</p>
+    },
+];
+
 function TrackStreamList() {
-    const [trackStreams, setTrackStreams] = useState();
+    const [trackStreams, setTrackStreams] = useState([]);
+
+    const tanStackTable = useTable({
+        key: 'trackStreams',
+        features,
+        columns: trackStreamColumns,
+        data: trackStreams,
+    })
 
     //Table Pagination
     const itemsPerPage = 50;
@@ -19,9 +155,10 @@ function TrackStreamList() {
         getTrackStreams();
     }, []);
 
-    const allTrackStreamsContent = trackStreams === undefined
+    const allTrackStreamsContent = trackStreams.length === 0
         ? <p><em>Parsing your streams...</em></p>
-        : <table className="track-stream-table">
+        : 
+        <table className="track-stream-table">
             <thead>
                 <tr>
                     <th>Time Stamp</th>

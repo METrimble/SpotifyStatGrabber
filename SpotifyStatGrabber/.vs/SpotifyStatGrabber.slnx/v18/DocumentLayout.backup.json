@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CCFBB02C-E84A-26DB-53D6-E694C0077241}|SpotifyStatGrabber.Server\\SpotifyStatGrabber.Server.csproj|c:\\users\\elayne\\source\\repos\\spotifystatgrabber\\spotifystatgrabber\\spotifystatgrabber.server\\trackstream.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CCFBB02C-E84A-26DB-53D6-E694C0077241}|SpotifyStatGrabber.Server\\SpotifyStatGrabber.Server.csproj|solutionrelative:spotifystatgrabber.server\\trackstream.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|c:\\users\\elayne\\source\\repos\\spotifystatgrabber\\spotifystatgrabber\\spotifystatgrabber.client\\src\\trackstreamlist.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|solutionrelative:spotifystatgrabber.client\\src\\trackstreamlist.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|c:\\users\\elayne\\source\\repos\\spotifystatgrabber\\spotifystatgrabber\\spotifystatgrabber.client\\package-lock.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|solutionrelative:spotifystatgrabber.client\\package-lock.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|c:\\users\\elayne\\source\\repos\\spotifystatgrabber\\spotifystatgrabber\\spotifystatgrabber.client\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|solutionrelative:spotifystatgrabber.client\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|c:\\users\\elayne\\source\\repos\\spotifystatgrabber\\spotifystatgrabber\\spotifystatgrabber.client\\src\\uploadzip.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{08011A51-024F-1162-A83E-BC7385F5D857}|spotifystatgrabber.client\\spotifystatgrabber.client.esproj|solutionrelative:spotifystatgrabber.client\\src\\uploadzip.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +26,55 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "TrackStreamList.jsx",
-              "DocumentMoniker": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\src\\TrackStreamList.jsx",
-              "RelativeDocumentMoniker": "spotifystatgrabber.client\\src\\TrackStreamList.jsx",
-              "ToolTip": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\src\\TrackStreamList.jsx",
-              "RelativeToolTip": "spotifystatgrabber.client\\src\\TrackStreamList.jsx",
-              "ViewState": "AgIAACYAAAAAAAAAAAAQwB8AAAARAAAAAAAAAA==",
+              "Title": "package-lock.json",
+              "DocumentMoniker": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\package-lock.json",
+              "RelativeDocumentMoniker": "spotifystatgrabber.client\\package-lock.json",
+              "ToolTip": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\package-lock.json",
+              "RelativeToolTip": "spotifystatgrabber.client\\package-lock.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgEAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T04:47:05.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "package.json",
+              "DocumentMoniker": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\package.json",
+              "RelativeDocumentMoniker": "spotifystatgrabber.client\\package.json",
+              "ToolTip": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\package.json",
+              "RelativeToolTip": "spotifystatgrabber.client\\package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T04:46:46.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UploadZip.jsx",
+              "DocumentMoniker": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\src\\UploadZip.jsx",
+              "RelativeDocumentMoniker": "spotifystatgrabber.client\\src\\UploadZip.jsx",
+              "ToolTip": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\src\\UploadZip.jsx",
+              "RelativeToolTip": "spotifystatgrabber.client\\src\\UploadZip.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKEAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-10-18T03:37:40.918Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-18T03:40:46.386Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "TrackStream.cs",
-              "DocumentMoniker": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\SpotifyStatGrabber.Server\\TrackStream.cs",
-              "RelativeDocumentMoniker": "SpotifyStatGrabber.Server\\TrackStream.cs",
-              "ToolTip": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\SpotifyStatGrabber.Server\\TrackStream.cs",
-              "RelativeToolTip": "SpotifyStatGrabber.Server\\TrackStream.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-18T03:37:18.949Z",
+              "Title": "TrackStreamList.jsx",
+              "DocumentMoniker": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\src\\TrackStreamList.jsx",
+              "RelativeDocumentMoniker": "spotifystatgrabber.client\\src\\TrackStreamList.jsx",
+              "ToolTip": "C:\\Users\\Elayne\\source\\repos\\SpotifyStatGrabber\\SpotifyStatGrabber\\spotifystatgrabber.client\\src\\TrackStreamList.jsx*",
+              "RelativeToolTip": "spotifystatgrabber.client\\src\\TrackStreamList.jsx*",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAQwJsAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-10-18T03:37:40.918Z",
               "EditorCaption": ""
             }
           ]
