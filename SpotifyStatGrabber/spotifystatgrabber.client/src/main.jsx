@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './fullsite.css'
 import UploadZip from './UploadZip.jsx'
 import { BrowserRouter } from 'react-router-dom'
-import TrackStreamList from './TrackStreamList.jsx'
+import TrackStreamList from './TrackStreamList.tsx'
 import { Routes, Route } from 'react-router-dom'
 
 

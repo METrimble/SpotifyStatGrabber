@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import './trackstream.css'
 
 // TanStack Table: https://tanstack.com/table/latest/docs/framework/react/quick-start
-import { useTable, tableFeatures, stockFeatures, flexRender, createPaginatedRowModel } from '@tanstack/react-table';
+import { useTable, tableFeatures, stockFeatures, createPaginatedRowModel, rowPaginationFeature, type PaginationState,} from '@tanstack/react-table';
 
 const features = tableFeatures({
-    stockFeatures, paginatedRowModel: createPaginatedRowModel()
+    ...stockFeatures, paginatedRowModel: createPaginatedRowModel(), rowPaginationFeature 
 });
 
 // TanStack Table Columns
@@ -136,7 +136,10 @@ function TrackStreamList() {
     const [trackStreams, setTrackStreams] = useState([]);
 
     // Table Pagination
-    
+    const [pagination, setPagination] = useState<PaginationState>({
+      pageIndex: 0, // initial page index
+      pageSize: 20, // default page size
+    })
 
     // TanStack Table
     const tanStackTable = useTable({
@@ -145,11 +148,9 @@ function TrackStreamList() {
         columns: trackStreamColumns,
         data: trackStreams,
         renderFallbackValue: '',
-        initialState: {
-            pagination: {
-                pageIndex: 0,
-                pageSize: 10,
-            },
+        onPaginationChange: setPagination,
+        state: {
+            pagination,
         },
     })
 
@@ -158,7 +159,7 @@ function TrackStreamList() {
     }, []);
 
     const allTrackStreamsContent = tanStackTable === undefined || tanStackTable.getCoreRowModel().rows.length === 0
-        ? <p><em>Parsing your streams...</em></p>
+        ? <div><p><em>Parsing your streams...</em></p></div>
         :
         <table className="track-stream-table">
             <thead>
@@ -191,6 +192,37 @@ function TrackStreamList() {
     return (
         <div>
             {allTrackStreamsContent}
+
+            <button
+              onClick={() => tanStackTable.firstPage()}
+              disabled={!tanStackTable.getCanPreviousPage()}
+            >
+              {'<<'}
+            </button>
+
+            <button
+              onClick={() => tanStackTable.previousPage()}
+              disabled={!tanStackTable.getCanPreviousPage()}
+            >
+              {'<'}
+            </button>
+
+            <button
+              onClick={() => tanStackTable.nextPage()}
+              disabled={!tanStackTable.getCanNextPage()}
+            >
+              {'>'}
+            </button>
+
+            <button
+              onClick={() => tanStackTable.lastPage()}
+              disabled={!tanStackTable.getCanLastPage()}
+            >
+              {'>>'}
+            </button>
+
+            <p>{pagination.pageIndex} of {tanStackTable.getPageCount()}</p>
+
         </div>
     );
 
@@ -204,7 +236,6 @@ function TrackStreamList() {
             }
 
             const data = await response.json();
-            //console.log(data);
             setTrackStreams(data);
         }
         catch (error) {
