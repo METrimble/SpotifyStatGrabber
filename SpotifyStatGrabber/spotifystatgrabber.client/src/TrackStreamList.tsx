@@ -3,6 +3,8 @@ import './trackstream.css';
 import Select from 'react-select';
 import type {MultiValue} from 'react-select';
 import makeAnimated from 'react-select/animated';
+import DatePicker from 'react-datepicker';
+import "react-datepicker/dist/react-datepicker.css";
 
 // TanStack Table: https://tanstack.com/table/latest/docs/framework/react/quick-start
 import { useTable, tableFeatures, stockFeatures, createPaginatedRowModel, rowPaginationFeature, type PaginationState,} from '@tanstack/react-table';
@@ -165,6 +167,10 @@ const trackStreamColumnOptions = [
 
 const animatedSelectComponent = makeAnimated();
 
+// Min and Max Date Constants
+const minDate = new Date(2000, 0, 1); // Surely no one was on Spotify in 2000? 
+const maxDate = new Date(); // Today is maximum date
+
 function TrackStreamList() {
     const [trackStreams, setTrackStreams] = useState([]);
 
@@ -215,8 +221,10 @@ function TrackStreamList() {
             columnVisibility
         },
         onColumnVisibilityChange: setColumnVisibility,
+        manualFiltering: true,
     })
 
+    // Column Selector State
     const [selectedColumns, setSelectedColumns] = useState<MultiValue<{
         value: string;
         label: string;
@@ -235,10 +243,26 @@ function TrackStreamList() {
         tanStackTable.setColumnVisibility(tanStackVisibility);
     };
 
+    // Filter by Date
+    const [startDate, setStartDate] = useState<Date | null>(minDate);
+    const [endDate, setEndDate] = useState<Date | null>(maxDate);
+
+    const filterByDate = (e) => {
+        e.preventDefault();
+
+        const formData = new FormData();
+        formData.append("startDate",  (new Date(startDate)).toUTCString());
+        formData.append("endDate", (new Date(endDate)).toUTCString());
+
+        getFilteredTrackStreams(formData);
+    };
+
+    // Get Track Streams from API 
     useEffect(() => {
         getTrackStreams();
     }, []);
 
+    // Column Selector 
     const columnSelector = 
 		<Select closeMenuOnSelect={false}
 				components={animatedSelectComponent}
@@ -247,6 +271,7 @@ function TrackStreamList() {
                 value={selectedColumns}
                 onChange={handleColumnVisibility}/>
 
+    // Pagination Buttons
     const paginationButtons = <div> 
             <button
               onClick={() => tanStackTable.firstPage()}
@@ -279,42 +304,53 @@ function TrackStreamList() {
             <p>{pagination.pageIndex} of {tanStackTable.getPageCount()}</p>
     </div> 
 
+    // Date Filter Selector
+    const dateSelector = 
+    <div>
+        <form onSubmit={filterByDate}>
+            <DatePicker selected={startDate} onChange={setStartDate} maxDate={maxDate} minDate={minDate} />
+            <DatePicker selected={endDate} onChange={setEndDate} maxDate={maxDate} minDate={minDate} />
+            <button type="submit">Filter by Date</button>
+        </form>
+    </div>
+
     const allTrackStreamsContent = tanStackTable === undefined || tanStackTable.getCoreRowModel().rows.length === 0
         ? <div><p><em>Parsing your streams...</em></p></div>
         :
         <div>
-        {columnSelector}
-        <table className="track-stream-table">
-            <thead>
-                {tanStackTable.getHeaderGroups().map((headerGroup) => (
-                    <tr key={headerGroup.id}>
-                        {headerGroup.headers.map((header) => (
-                            <th key={header.id}>
-                                {header.isPlaceholder ? null : (
-                                    <tanStackTable.FlexRender header={header} />
-                                )}
-                            </th>
-                        ))}
-                    </tr>
-                ))}
-            </thead>
-            <tbody>
-                {tanStackTable.getRowModel().rows.map((row) => (
-                    <tr key={row.id}>
-                        {row.getVisibleCells().map((cell) => (
-                            <td key={cell.id}>
-                                <tanStackTable.FlexRender cell={cell} />
-                            </td>
-                        ))}
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-        {paginationButtons}
+            {columnSelector}
+            {dateSelector}
+            <table className="track-stream-table">
+                <thead>
+                    {tanStackTable.getHeaderGroups().map((headerGroup) => (
+                        <tr key={headerGroup.id}>
+                            {headerGroup.headers.map((header) => (
+                                <th key={header.id}>
+                                    {header.isPlaceholder ? null : (
+                                        <tanStackTable.FlexRender header={header} />
+                                    )}
+                                </th>
+                            ))}
+                        </tr>
+                    ))}
+                </thead>
+                <tbody>
+                    {tanStackTable.getRowModel().rows.map((row) => (
+                        <tr key={row.id}>
+                            {row.getVisibleCells().map((cell) => (
+                                <td key={cell.id}>
+                                    <tanStackTable.FlexRender cell={cell} />
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            {paginationButtons}
         </div>
 
     return (
-        <div>
+        <div id='allTrackStreamsContent'>
             {allTrackStreamsContent}
         </div>
     );
@@ -328,6 +364,27 @@ function TrackStreamList() {
                 throw new Error(`HTTP error: status: ${response.status}`);
             }
 
+            const data = await response.json();
+            setTrackStreams(data);
+        }
+        catch (error) {
+            console.log("Error getting track streams:", error);
+        }
+    }
+
+    async function getFilteredTrackStreams(filters)
+    {
+        try {
+            const response = await fetch('api/trackstream/getfilteredtrackstreams', {
+                method: "POST",
+                body: filters
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error: status: ${response.status}`);
+            }
+
+            console.log("I got the filter");
             const data = await response.json();
             setTrackStreams(data);
         }

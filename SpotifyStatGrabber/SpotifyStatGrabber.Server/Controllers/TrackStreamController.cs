@@ -10,6 +10,8 @@ namespace SpotifyStatGrabber.Server.Controllers
 	public class TrackStreamController : ControllerBase
 	{
 		private readonly SpotifyStatGrabberContext _context;
+		public DateOnly filterStartDate { get; set; } = new DateOnly();
+		public DateOnly filterEndDate { get; set; } = new DateOnly();
 
 		// Set the DB context
 		public TrackStreamController(SpotifyStatGrabberContext context)
@@ -29,6 +31,19 @@ namespace SpotifyStatGrabber.Server.Controllers
 		public async Task<IActionResult> GetTrackStreamCount()
 		{
 			return new JsonResult(_context.TrackStreams.Count());
+		}
+
+		// Filter TrackSteams
+		[HttpPost()]
+		public async Task<IActionResult> GetFilteredTrackStreams([FromForm] DateTime startDate, [FromForm] DateTime endDate)
+		{
+			List<TrackStream> filteredTrackStreams = new List<TrackStream>();
+
+			// Filter by Date
+			filteredTrackStreams = await _context.TrackStreams.Where(trackStream => trackStream.ts >= startDate && trackStream.ts <= endDate).ToListAsync();
+
+			//Return Json
+			return new JsonResult(filteredTrackStreams);
 		}
 
 		[HttpPost()]

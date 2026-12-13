@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SpotifyStatGrabber.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+876640a5f340c9a4435f2ac094bf86aca6048ad4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e5c74e4aa56c0ea9770d683a9ca6f548df9e294e")]
 [assembly: System.Reflection.AssemblyProductAttribute("SpotifyStatGrabber.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SpotifyStatGrabber.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

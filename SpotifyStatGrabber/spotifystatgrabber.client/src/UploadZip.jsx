@@ -67,10 +67,12 @@ function UploadZip() {
     if (serverIsloading) {
         return <div><p>Server is loading.... </p></div>
     }
+
     // Server error or timeout
     else if (unableToLoad) {
         return <div><p>Server timed-out, please try refreshing the page.</p></div>
     }
+
     // Server is up
     else {
         return (
