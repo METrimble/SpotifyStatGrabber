@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
-import './trackstream.css'
+import { useEffect, useState, useRef } from 'react';
+import './trackstream.css';
+import Select from 'react-select';
+import type {MultiValue} from 'react-select';
+import makeAnimated from 'react-select/animated';
 
 // TanStack Table: https://tanstack.com/table/latest/docs/framework/react/quick-start
 import { useTable, tableFeatures, stockFeatures, createPaginatedRowModel, rowPaginationFeature, type PaginationState,} from '@tanstack/react-table';
@@ -19,6 +22,7 @@ const trackStreamColumns = [
         accessorKey: 'ts',
         header: 'Timestamp',
         cell: (info) => String(info.renderValue()),
+        enableHiding: false,
     },
     {
         accessorKey: 'platform',
@@ -132,8 +136,65 @@ const trackStreamColumns = [
     },
 ];
 
+const trackStreamColumnOptions = [
+    {value: 'Id', label: 'Id'},
+    {value: 'ts', label: 'Timestamp'},
+    {value: 'platform', label: 'Platform'},
+    {value: 'ms_played', label: 'Milliseconds Played'},
+    {value: 'conn_country', label: 'Connected Country'},
+    {value: 'ip_addr', label: 'IP Address'},
+    {value: 'master_metadata_track_name', label: 'Track Name'},
+    {value: 'master_metadata_album_artist_name', label: 'Artist Name'},
+    {value: 'master_metadata_album_album_name', label: 'Album Name'},
+    {value: 'spotify_track_uri', label: 'Spotify Track Link'},
+    {value: 'episode_name', label: 'Epidsode Name'},
+    {value: 'episode_show_name', label: 'Episode Show Name'},
+    {value: 'spotify_episode_uri', label: 'Spotify Episode Link'},
+    {value: 'audiobook_title', label: 'Audiobook Title'},
+    {value: 'audiobook_uri', label: 'Spotify Audiobook Link'},
+    {value: 'audiobook_chapter_uri', label: 'Spotify Chapter Link'},
+    {value: 'audiobook_chapter_title', label: 'Audiobook Chapter'},
+    {value: 'reason_start', label: 'Reason Stream Was Started'},
+    {value: 'reason_end', label: 'Reason Stream Was Ended'},
+    {value: 'shuffle', label: 'Shuffle Mode On'},
+    {value: 'skipped', label: 'Stream Skipped'},
+    {value: 'offline', label: 'User In Offine Mode'},
+    {value: 'offline_timestamp', label: 'Offline Time Stamp'},
+    {value: 'incognito_mode', label: 'User In Incognito Mode'}
+];
+
+const animatedSelectComponent = makeAnimated();
+
 function TrackStreamList() {
     const [trackStreams, setTrackStreams] = useState([]);
+
+    // Column Visibility
+    const [columnVisibility, setColumnVisibility] = useState({
+      Id: false,
+      ts: true,
+      platform: false,
+      ms_played: true,
+      conn_country: false,
+      ip_addr: false,
+      master_metadata_track_name: true,
+      master_metadata_album_artist_name: true,
+      master_metadata_album_album_name: true,
+      spotify_track_uri: true,
+      episode_name: false,
+      episode_show_name: false,
+      spotify_episode_uri: false,
+      audiobook_title: false,
+      audiobook_uri: false,
+      audiobook_chapter_uri: false,
+      audiobook_chapter_title: false,
+      reason_start: true,
+      reason_end: true,
+      shuffle: true,
+      skipped: true,
+      offline: true,
+      offline_timestamp: false,
+      incognito_mode: false
+    });
 
     // Table Pagination
     const [pagination, setPagination] = useState<PaginationState>({
@@ -151,48 +212,42 @@ function TrackStreamList() {
         onPaginationChange: setPagination,
         state: {
             pagination,
+            columnVisibility
         },
+        onColumnVisibilityChange: setColumnVisibility,
     })
+
+    const [selectedColumns, setSelectedColumns] = useState<MultiValue<{
+        value: string;
+        label: string;
+    }> | null>(tanStackTable.getVisibleFlatColumns().map((column) => (trackStreamColumnOptions.find((option) => option.value === column.id))));
+
+    const handleColumnVisibility = (newSelectedColumns) => {
+        setSelectedColumns(newSelectedColumns);
+
+        const tanStackVisibility: Record<string, boolean> = {};
+        tanStackTable.getAllColumns().forEach((column) => {
+          tanStackVisibility[column.id] = newSelectedColumns.some(
+            (option) => option.value === column.id
+          );
+        });
+
+        tanStackTable.setColumnVisibility(tanStackVisibility);
+    };
 
     useEffect(() => {
         getTrackStreams();
     }, []);
 
-    const allTrackStreamsContent = tanStackTable === undefined || tanStackTable.getCoreRowModel().rows.length === 0
-        ? <div><p><em>Parsing your streams...</em></p></div>
-        :
-        <table className="track-stream-table">
-            <thead>
-                {tanStackTable.getHeaderGroups().map((headerGroup) => (
-                    <tr key={headerGroup.id}>
-                        {headerGroup.headers.map((header) => (
-                            <th key={header.id}>
-                                {header.isPlaceholder ? null : (
-                                    <tanStackTable.FlexRender header={header} />
-                                )}
-                            </th>
-                        ))}
-                    </tr>
-                ))}
-            </thead>
-            <tbody>
-                {tanStackTable.getRowModel().rows.map((row) => (
-                    <tr key={row.id}>
-                        {row.getAllCells().map((cell) => (
-                            <td key={cell.id}>
-                                <tanStackTable.FlexRender cell={cell} />
-                            </td>
-                        ))}
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-        
+    const columnSelector = 
+		<Select closeMenuOnSelect={false}
+				components={animatedSelectComponent}
+				isMulti
+				options={trackStreamColumnOptions}        
+                value={selectedColumns}
+                onChange={handleColumnVisibility}/>
 
-    return (
-        <div>
-            {allTrackStreamsContent}
-
+    const paginationButtons = <div> 
             <button
               onClick={() => tanStackTable.firstPage()}
               disabled={!tanStackTable.getCanPreviousPage()}
@@ -222,7 +277,45 @@ function TrackStreamList() {
             </button>
 
             <p>{pagination.pageIndex} of {tanStackTable.getPageCount()}</p>
+    </div> 
 
+    const allTrackStreamsContent = tanStackTable === undefined || tanStackTable.getCoreRowModel().rows.length === 0
+        ? <div><p><em>Parsing your streams...</em></p></div>
+        :
+        <div>
+        {columnSelector}
+        <table className="track-stream-table">
+            <thead>
+                {tanStackTable.getHeaderGroups().map((headerGroup) => (
+                    <tr key={headerGroup.id}>
+                        {headerGroup.headers.map((header) => (
+                            <th key={header.id}>
+                                {header.isPlaceholder ? null : (
+                                    <tanStackTable.FlexRender header={header} />
+                                )}
+                            </th>
+                        ))}
+                    </tr>
+                ))}
+            </thead>
+            <tbody>
+                {tanStackTable.getRowModel().rows.map((row) => (
+                    <tr key={row.id}>
+                        {row.getVisibleCells().map((cell) => (
+                            <td key={cell.id}>
+                                <tanStackTable.FlexRender cell={cell} />
+                            </td>
+                        ))}
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+        {paginationButtons}
+        </div>
+
+    return (
+        <div>
+            {allTrackStreamsContent}
         </div>
     );
 

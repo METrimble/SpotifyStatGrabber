@@ -165,4 +165,4 @@ C:\Users\Elayne\source\repos\SpotifyStatGrabber\SpotifyStatGrabber\SpotifyStatGr
 C:\Users\Elayne\source\repos\SpotifyStatGrabber\SpotifyStatGrabber\SpotifyStatGrabber.Server\obj\Debug\net10.0\compressed\8v37sfcdjd-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\Users\Elayne\source\repos\SpotifyStatGrabber\SpotifyStatGrabber\SpotifyStatGrabber.Server\obj\Debug\net10.0\compressed\tm0q2wzmqp-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\Elayne\source\repos\SpotifyStatGrabber\SpotifyStatGrabber\SpotifyStatGrabber.Server\obj\Debug\net10.0\compressed\sbu3h8yd8s-{0}-ysew0n4kjn-ysew0n4kjn.gz
-C:\Users\Elayne\source\repos\SpotifyStatGrabber\SpotifyStatGrabber\SpotifyStatGrabber.Server\obj\Debug\net10.0\compressed\2e5r0vcmuu-{0}-xwta90mbjd-xwta90mbjd.gz
+C:\Users\Elayne\source\repos\SpotifyStatGrabber\SpotifyStatGrabber\SpotifyStatGrabber.Server\obj\Debug\net10.0\compressed\2e5r0vcmuu-{0}-v054gpxkb5-v054gpxkb5.gz
